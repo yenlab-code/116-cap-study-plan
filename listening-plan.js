@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.capListening = api;
 })(globalThis, function () {
-  const start = '2026-12-13';
+  const start = '2026-12-12';
   const firstRound = 30;
   const lastRound = 150;
   const skips = new Set(['2026-12-23', '2026-12-24', '2026-12-25']);

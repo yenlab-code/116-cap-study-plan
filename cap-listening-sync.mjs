@@ -1,6 +1,6 @@
 import './firebase-config.js';
-import './listening-plan.js?v=3.0.0';
-import {applyProgress} from './listening-progress.mjs?v=3.0.0';
+import './listening-plan.js?v=3.0.1';
+import {applyProgress} from './listening-progress.mjs?v=3.0.1';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import {getAuth} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 import {getFirestore, doc, getDocFromServer, runTransaction, serverTimestamp}

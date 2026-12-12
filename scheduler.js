@@ -27,7 +27,7 @@
     const occupied = {};
     for (const t of plan.tasks) {
       assigned[t.id] = t.date;
-      if (completed(records[t.id])) continue;
+      if (completed(records[t.id]) || t.date < (plan.catchUpStartsOn || '')) continue;
       if (t.date >= today) {
         occupied[t.date] = (occupied[t.date] || 0) + t.minutes;
       } else if (!records[t.id]?.reason || !['homework','event','too_much','prerequisite','method'].includes(records[t.id].reason)) {
@@ -36,7 +36,7 @@
         needsHelp.push(t.id);
       }
     }
-    const pending = plan.tasks.filter(t => t.date < today && !completed(records[t.id]) && ['homework','event','too_much'].includes(records[t.id]?.reason))
+    const pending = plan.tasks.filter(t => t.date >= (plan.catchUpStartsOn || '') && t.date < today && !completed(records[t.id]) && ['homework','event','too_much'].includes(records[t.id]?.reason))
       .sort((a, b) => ((b.kind === '當前課程' || b.kind === '段考鞏固') ? 1 : 0) - ((a.kind === '當前課程' || a.kind === '段考鞏固') ? 1 : 0) || a.date.localeCompare(b.date));
     for (const t of pending) {
       let target;

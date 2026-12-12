@@ -690,7 +690,7 @@ export function mountPlayer(BANK, AUDIO_BASE) {
       $('copyPrompt').hidden = true;
       $('export').hidden = true;
       $('finished').querySelector('p.past').hidden = true;
-      import('./cap-listening-sync.mjs?v=3.0.0')
+      import('./cap-listening-sync.mjs?v=3.0.1')
         .then(module => module.connectPlayer(BANK, renderFamilySync))
         .then(player => {
           familyPlayer = player;
