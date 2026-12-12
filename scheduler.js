@@ -12,7 +12,11 @@
   function capacity(date, days, plan = {}) {
     if (plan.blockedDates?.includes(date)) return 0;
     const dow = new Date(dateValue(date)).getUTCDay();
-    const defaultMinutes = (dow === 0 && date >= '2027-02-28') ? 0 : date >= (plan.reportStartDate || '9999-12-31') && plan.capacityByWeekday ? plan.capacityByWeekday[dow] : dow === 1 || dow === 3 ? 0 : dow === 0 || dow === 6 ? 90 : 75;
+    const schedule = date < (plan.capacityStartsOn || '') && plan.previousCapacityByWeekday
+      ? plan.previousCapacityByWeekday : plan.capacityByWeekday;
+    const defaultMinutes = (dow === 0 && date >= '2027-02-28' && !plan.keepSundayAfterTuition) ? 0
+      : date >= (plan.reportStartDate || '9999-12-31') && schedule ? schedule[dow]
+      : dow === 1 || dow === 3 ? 0 : dow === 0 || dow === 6 ? 90 : 75;
     const override = days[date]?.availableMinutes;
     return Number.isInteger(override) && override >= 0 && override <= 180 ? override : (plan.capacityByDate?.[date] ?? defaultMinutes);
   }
