@@ -6,11 +6,14 @@
   const start = '2026-12-12';
   const firstRound = 30;
   const lastRound = 150;
+  const examDay = '2027-05-15';
+  const weeklyBreak = date => [1, 3].includes(new Date(date + 'T00:00:00Z').getUTCDay());
   const skips = new Set(['2026-12-23', '2026-12-24', '2026-12-25']);
   const tasks = [];
   for (let date = new Date(start), round = firstRound; round <= lastRound; date.setUTCDate(date.getUTCDate() + 1)) {
     const due = date.toISOString().slice(0, 10);
-    if (skips.has(due)) continue;
+    if (due >= examDay) break;
+    if (weeklyBreak(due) || skips.has(due)) continue;
     tasks.push({date: due, id: 'L' + String(round).padStart(3, '0'), round});
     round++;
   }
@@ -37,5 +40,5 @@
       done: Boolean(reviewOn)
     };
   }
-  return {tasks, stageId, getProgress, reward};
+  return {tasks, stageId, getProgress, reward, weeklyBreak};
 });

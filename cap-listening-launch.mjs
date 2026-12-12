@@ -1,5 +1,5 @@
-import './listening-plan.js?v=3.0.1';
-import {mountPlayer} from './cap-listening-player.mjs?v=3.0.1';
+import './listening-plan.js?v=3.0.3';
+import {mountPlayer} from './cap-listening-player.mjs?v=3.0.3';
 
 const status = document.getElementById('familySync');
 try {
